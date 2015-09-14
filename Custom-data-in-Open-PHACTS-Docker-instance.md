@@ -386,9 +386,11 @@ ns2:SID144206872	ns6:has-attribute	ns9:SID144206872_Substance_Version ,
 ```
 (what happened to `ns3`? :)
 
-
+**TODO**
 
 ## Exploring ontologies
+
+**TODO**
 
 http://www.essepuntato.it/lode
 
