@@ -237,7 +237,7 @@ SELECT * WHERE {
 LIMIT 100
 ```
 
-But they all have `rdf.ebi.ac.uk` URIs, from the loaded `chembl_*` files, which presumably have been taken from the [Chembl RDF Download](http://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBL-RDF/)
+But they all have `rdf.ebi.ac.uk` URIs, from the loaded `chembl_*` files, which presumably have been taken from the [Chembl RDF Download](http://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBL-RDF/). If we `FILTER` away these, there are no other `chembl:SingleProtein`s.
 
 ```sparql
 SELECT * WHERE {
@@ -247,7 +247,44 @@ SELECT * WHERE {
 LIMIT 100
 ```
 
-So we know from manual inspection of the RDF files that we are instead looking for things in the http://rdf.ncbi.nlm.nih.gov/pubchem namespace:
+From this you might see why loading into different named graphs can be helpful.
+
+
+But we know from manual inspection of the RDF files that we are instead looking for things in the http://rdf.ncbi.nlm.nih.gov/pubchem namespace - so we'll do a similar `FILTER` to only look at their types.
+
+```
+SELECT ?Concept, COUNT(?Concept) AS ?instances 
+WHERE { 
+  ?s a ?Concept 
+  FILTER (strStarts(str(?s), "http://rdf.ncbi.nlm.nih.gov/pubchem"))
+
+} 
+GROUP BY ?Concept
+ORDER BY DESC(?instances)
+```
+The [results](http://localhost:8890/sparql?default-graph-uri=&query=SELECT+%3FConcept%2C+COUNT%28%3FConcept%29+AS+%3Finstances+%0D%0AWHERE+{+%0D%0A++%3Fs+a+%3FConcept+%0D%0A++FILTER+%28strStarts%28str%28%3Fs%29%2C+%22http%3A%2F%2Frdf.ncbi.nlm.nih.gov%2Fpubchem%22%29%29%0D%0A%0D%0A}+%0D%0AGROUP+BY+%3FConcept%0D%0AORDER+BY+DESC%28%3Finstances%29%0D%0A&format=text%2Fhtml&timeout=0&debug=on) look like:
+
+Concept 	| instances
+--------------  | ---------
+http://www.bioassayontology.org/bao#BAO_0000015 	| 35
+http://www.bioassayontology.org/bao#BAO_0000010 	| 30
+http://www.bioassayontology.org/bao#BAO_0000219 	| 30
+http://www.w3.org/2002/07/owl#Class 	| 14
+http://www.bioassayontology.org/bao#BAO_0002805 	| 12
+http://www.bioassayontology.org/bao#BAO_0002100 	| 6
+http://www.w3.org/2002/07/owl#ObjectProperty 	| 6
+http://www.bioassayontology.org/bao#BAO_0002786 	| 5
+http://www.bioassayontology.org/bao#BAO_0002989 	| 5
+http://www.bioassayontology.org/bao#BAO_0000223 	| 5
+http://www.bioassayontology.org/bao#BAO_0000041 	| 5
+http://purl.obolibrary.org/obo/CHEBI_50567 	| 2
+http://purl.obolibrary.org/obo/CHEBI_16813 	| 2
+http://purl.obolibrary.org/obo/CHEBI_31719 	| 2
+http://purl.obolibrary.org/obo/CHEBI_43968 	| 2
+(..) | 
+
+
+
 
 
 ## Exploring ontologies
