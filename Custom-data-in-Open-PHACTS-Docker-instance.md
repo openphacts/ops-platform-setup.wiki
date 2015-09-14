@@ -199,9 +199,9 @@ Some of the types we find:
 * http://purl.obolibrary.org/obo/CHEBI_10093
 * http://purl.obolibrary.org/obo/CHEBI_15940
 
-In bioinformatics you will unfortunately often find unhelpful class and property names like `BAO_0002989`. See _Exploring ontologies_ below.
+In bioinformatics you will unfortunately often encounter unhelpful class and property names like `BAO_0002989`. See [Exploring ontologies](#exploring-ontologies) below.
 
-In this particular case however there are almost 10.000 classes, as the CHEBI data represent each compound as a class.  So we'll do a bit clever query:
+In this particular case, there are almost 10.000 classes, as the CHEBI data represent each compound as a class.  So we'll do a bit clever query:
 
 ```sparql
 SELECT ?Concept, COUNT(?Concept) AS ?instances 
@@ -227,6 +227,27 @@ http://www.w3.org/2002/07/owl#DatatypeProperty  | 47
 http://www.w3.org/2002/07/owl#ObjectProperty 	| 44
 http://www.bioassayontology.org/bao#BAO_0000015 | 35
 http://www.bioassayontology.org/bao#BAO_0000010 | 30
+
+So we explore:
+
+```sparql
+SELECT * WHERE {
+  ?s a <http://rdf.ebi.ac.uk/terms/chembl#SingleProtein> .
+}
+LIMIT 100
+```
+
+But they all have `rdf.ebi.ac.uk` URIs, from the loaded `chembl_*` files, which presumably have been taken from the [Chembl RDF Download](http://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBL-RDF/)
+
+```sparql
+SELECT * WHERE {
+  ?s a <http://rdf.ebi.ac.uk/terms/chembl#SingleProtein> .
+  FILTER (!strStarts(str(?s), "http://rdf.ebi.ac.uk/"))
+}
+LIMIT 100
+```
+
+So we know from manual inspection of the RDF files that we are instead looking for things in the http://rdf.ncbi.nlm.nih.gov/pubchem namespace:
 
 
 ## Exploring ontologies
