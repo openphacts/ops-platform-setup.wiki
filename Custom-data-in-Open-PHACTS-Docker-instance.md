@@ -199,7 +199,7 @@ Some of the types we find:
 * http://purl.obolibrary.org/obo/CHEBI_10093
 * http://purl.obolibrary.org/obo/CHEBI_15940
 
-In bioinformatics you will unfortunately often find unhelpful class and property names like `BAO_0002989`.
+In bioinformatics you will unfortunately often find unhelpful class and property names like `BAO_0002989`. See _Exploring ontologies_ below.
 
 In this particular case however there are almost 10.000 classes, as the CHEBI data represent each compound as a class.  So we'll do a bit clever query:
 
@@ -228,6 +228,10 @@ http://www.w3.org/2002/07/owl#ObjectProperty 	| 44
 http://www.bioassayontology.org/bao#BAO_0000015 | 35
 http://www.bioassayontology.org/bao#BAO_0000010 | 30
 
+
+## Exploring ontologies
+
+http://www.essepuntato.it/lode
 
 
 ## Loading the data to production
