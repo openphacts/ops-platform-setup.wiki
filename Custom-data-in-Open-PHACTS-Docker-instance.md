@@ -214,8 +214,25 @@ ORDER BY DESC(?instances)
 
 (Note that running this query on the full Open PHACTS Virtuoso instance could take considerable amount of time)
 
-Now we get much more useful information:
+[Now](http://localhost:8890/sparql?default-graph-uri=http%3A%2F%2Frdf.ncbi.nlm.nih.gov%2Fpubchem%2F&query=SELECT+%3FConcept%2C+COUNT%28%3FConcept%29+AS+%3Finstances+%0D%0AWHERE+{+%0D%0A++[]+a+%3FConcept+%0D%0A}+%0D%0AGROUP+BY+%3FConcept%0D%0AORDER+BY+DESC%28%3Finstances%29%0D%0A&format=text%2Fhtml&timeout=0&debug=on) we get much more useful information:
 
+
+Concept | instances
+----------------------
+http://rdf.ebi.ac.uk/terms/chembl#SingleProtein | 3505
+http://rdf.ebi.ac.uk/terms/chembl#UniprotRef 	| 2653
+
+http://www.biopax.org/release/biopax-level3.owl#Pathway 	| 1743
+http://www.w3.org/2002/07/owl#Class 	| 346
+http://www.w3.org/2002/07/owl#DatatypeProperty 	| 47
+http://www.w3.org/2002/07/owl#ObjectProperty 	| 44
+http://www.bioassayontology.org/bao#BAO_0000015 	| 35
+http://www.bioassayontology.org/bao#BAO_0000010 	| 30
+
+First Header  | Second Header
+------------- | -------------
+Content Cell  | Content Cell
+Content Cell  | Content Cell
 
 
 ## Loading the data to production
