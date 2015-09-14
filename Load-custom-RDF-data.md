@@ -23,6 +23,8 @@ The second step is to retrieve the RDF data that is to be loaded to a new, tempo
 
     cd /data/rdf
     git clone https://spotlite.nih.gov/ncats/opdsr.git
+
+(Note that this particular checkout will take a fair amount of time)
     
 In this particular case the RDF data is located in the subfolder `rdf/data`:
     
