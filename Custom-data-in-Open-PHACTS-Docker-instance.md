@@ -324,6 +324,27 @@ http://www.w3.org/2002/07/owl#versionIRI 	| 2
 http://www.w3.org/2002/07/owl#inverseOf 	| 2
 http://www.w3.org/2000/01/rdf-schema#subPropertyOf 	| 1
 
+Perhaps some resources are more important than others. Let's look so we can find a good example to explore further:
+
+```sparql
+SELECT ?s, (COUNT(?p) AS ?statements) WHERE {
+ ?s ?p [] 
+  FILTER (strStarts(str(?s), "http://rdf.ncbi.nlm.nih.gov/pubchem"))
+}
+GROUP BY ?s
+ORDER BY DESC(?statements)
+```
+
+The [results](http://localhost:8890/sparql?default-graph-uri=&query=SELECT+%3Fs%2C+%28COUNT%28%3Fp%29+AS+%3Fstatements%29+WHERE+{%0D%0A+%3Fs+%3Fp+[]+%0D%0A++FILTER+%28strStarts%28str%28%3Fs%29%2C+%22http%3A%2F%2Frdf.ncbi.nlm.nih.gov%2Fpubchem%22%29%29%0D%0A}%0D%0AGROUP+BY+%3Fs%0D%0AORDER+BY+DESC%28%3Fstatements%29%0D%0A&format=text%2Fhtml&timeout=0&debug=on) include:
+
+s 	| statements
+------- | ----------
+http://rdf.ncbi.nlm.nih.gov/pubchem/substance/SID144206872 	| 140
+http://rdf.ncbi.nlm.nih.gov/pubchem/substance/SID144206876 	| 133
+http://rdf.ncbi.nlm.nih.gov/pubchem/substance/SID144206826 	| 132
+http://rdf.ncbi.nlm.nih.gov/pubchem/substance/SID144206852 	| 132
+
+
 
 
 ## Exploring ontologies
