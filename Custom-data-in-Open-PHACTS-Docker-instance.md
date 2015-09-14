@@ -283,7 +283,45 @@ http://purl.obolibrary.org/obo/CHEBI_31719 	| 2
 http://purl.obolibrary.org/obo/CHEBI_43968 	| 2
 (..) | 
 
+Perhaps some resources don't have an explicit type, at least we see most of them have one in common.  So let's just see which properties are used:
 
+```sparql
+SELECT ?property, COUNT(?property) AS ?statements 
+WHERE { 
+
+  { ?s ?property [] . }
+  UNION 
+  { [] ?property ?s . }
+  
+  FILTER (strStarts(str(?s), "http://rdf.ncbi.nlm.nih.gov/pubchem"))
+
+} 
+GROUP BY ?property
+ORDER BY DESC(?statements)
+```
+
+Now this gives very promising results:
+
+ property 	| statements
+ -------------- | -----------
+http://purl.obolibrary.org/obo/BFO_0000056 	| 201680
+http://purl.obolibrary.org/obo/IAO_0000136 	| 201458
+http://semanticscience.org/resource/has-attribute 	| 31816
+http://purl.org/dc/terms/source 	| 5090
+http://www.w3.org/2004/02/skos/core#exactMatch 	| 5051
+http://semanticscience.org/resource/CHEMINF_000477 	| 5012
+http://purl.org/dc/terms/modified 	| 2510
+http://purl.org/dc/terms/available 	| 2510
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type 	| 1316
+http://www.bioassayontology.org/bao#BAO_0000209 	| 70
+http://www.w3.org/2000/01/rdf-schema#label 	| 41
+http://www.bioassayontology.org/bao#BAO_0000210 	| 35
+http://purl.org/dc/terms/title 	| 35
+http://www.w3.org/2000/01/rdf-schema#comment 	| 17
+http://www.w3.org/2002/07/owl#imports 	| 5
+http://www.w3.org/2002/07/owl#versionIRI 	| 2
+http://www.w3.org/2002/07/owl#inverseOf 	| 2
+http://www.w3.org/2000/01/rdf-schema#subPropertyOf 	| 1
 
 
 
