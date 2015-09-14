@@ -146,6 +146,10 @@ If the "total triples" is very low, e.g. 3972, then you probably didn't load any
 counting the default triples of the Virtuoso install.
 
 
+#### Logs?
+
+**TODO**: Check for parser errors, eg. prefix `vocabulary:` was missing
+
 ## Starting a Virtuoso instance
 
 Now let's start up our secondary Virtuoso using the freshly populated data volume. We'll expose this on port `8890` - modify below to something like `-p 8892:8890` if 8890 is already in use.
