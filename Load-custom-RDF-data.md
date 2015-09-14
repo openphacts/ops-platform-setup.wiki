@@ -2,22 +2,13 @@
 
 This is a step-by-step guide on how to customize the [Open PHACTS Docker install](https://github.com/openphacts/ops-platform-setup/tree/master/docker) to add additional data. 
 
-We assume you already have the Open PHACTS API running on [http://localhost:3002/](http://localhost:3002/) (or equivalent), and the Virtuoso Sparql endpoint on [http://localhost:3003/sparql](http://localhost:3003/sparql).
+We assume you already have the Open PHACTS API running on [http://localhost:3002/](http://localhost:3002/) (or equivalent), and the Virtuoso SPARQ endpoint on [http://localhost:3003/sparql](http://localhost:3003/sparql).
 
 The data to load must already be in a [RDF format](http://www.w3.org/TR/rdf11-primer/), for instance [N-Triples](http://www.w3.org/TR/n-triples/) or [Turtle](http://www.w3.org/TR/turtle/). This page does not detail how to generate RDF from other data sources, various tools and approaches are available. 
 
 As a running example, we will add and integrate the NCATS [Open Phenotypic Drug Screening Resource RDF data](https://spotlite.nih.gov/ncats/opdsr/tree/master/rdf/data) (OPDSR)  with the Open PHACTS 1.5 release.
 
-## Loading RDF
-
-The RDF store of Open PHACTS is [OpenLink Virtuoso](https://github.com/openlink/virtuoso-opensource)
-The [Virtuoso docker image](https://hub.docker.com/r/stain/virtuoso/) includes instructions for [staging](https://github.com/stain/virtuoso-docker/blob/master/README.md#staging).
-
-It is possible to perform staging within a running Virtuoso instance (`docker exec -it ops-virtuoso bash`, use `wget` inside `/staging`, start `isql` and run [`ld_dir`](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VirtBulkRDFLoader) and `rdf_loader_run()`) - but this tutorial uses the simpler approach documented for the Docker image.
-
-The first step is to stop the running virtuoso instance. From the previously installed `ops-platform-setup/docker`, run:
-
-    docker-compose stop virtuoso
+## Retrieving the RDF
 
 The second step is to retrieve the RDF data that is to be loaded to a new, temporary staging directory, let's say `/data/rdf`. You might need to use tools like `scp`, `wget --recursive` or similar. In this example, we are lucky in that the [OPDSR data is available as a git repository](https://spotlite.nih.gov/ncats/opdsr)
 
@@ -26,13 +17,172 @@ The second step is to retrieve the RDF data that is to be loaded to a new, tempo
 
 (Note that this particular checkout will take a fair amount of time)
     
-In this particular case the RDF data is located in the subfolder `rdf/data`:
+In the opdsr case, the RDF data is located in the subfolder `opdsr/rdf/data`:
     
-    cd opdsr
-    ls rdf/data
+```
+stain@biggie:/data/rdf/opdsr$ ls -alh rdf/data/
+total 86M
+drwxrwxr-x 2 stain stain 4.0K Sep 14 14:02 .
+drwxrwxr-x 4 stain stain 4.0K Sep 14 14:02 ..
+-rw-rw-r-- 1 stain stain  96K Sep 14 14:02 bao_vocabulary_assay.owl
+-rw-rw-r-- 1 stain stain  60K Sep 14 14:02 chembl_cco.ttl
+-rw-rw-r-- 1 stain stain  65M Sep 14 14:02 chembl_rdf_activity.ttl
+-rw-rw-r-- 1 stain stain 311K Sep 14 14:02 chembl_target.ttl
+-rw-rw-r-- 1 stain stain 8.0K Sep 14 14:02 npcpd2_assay.ttl
+-rw-rw-r-- 1 stain stain 6.3K Sep 14 14:02 npcpd2_bao.ttl
+-rw-rw-r-- 1 stain stain 3.7M Sep 14 14:02 npcpd2_results.ttl
+-rw-rw-r-- 1 stain stain 176K Sep 14 14:02 npcpd2_substance.ttl
+-rw-rw-r-- 1 stain stain  15K Sep 14 14:02 pubchem_pd2_assay.ttl
+-rw-rw-r-- 1 stain stain  16M Sep 14 14:02 pubchem_pd2_substance.ttl
+-rw-rw-r-- 1 stain stain  12K Sep 14 14:02 pubchem_vocabulary.owl
+-rw-rw-r-- 1 stain stain 1.6M Sep 14 14:02 reactome.ttl
+```
 
-
+Not all of these might need to be loaded into Open PHACTS - in fact some of these includes parts of the [Chembl RDF data](https://www.ebi.ac.uk/rdf/services/chembl/). Compare with the [Open PHACTS 1.5 RDF](http://data.openphacts.org/1.5/rdf/) or their [VoID descriptions](https://github.com/openphacts/ops-platform-setup/tree/1.5.0/void).
 
 ## Exploring the RDF data
 
-A first step is to get to know the RDF data that is to be loaded, to understand its model and select which types and properties should be integrated into the RDF store.
+A first step is to get to know the new RDF data, to understand its model and select which files, types and properties should be integrated into the RDF store and Open PHACTS API.
+
+We'll do that by loading it into a new, temporary standalone Virtuoso instance.
+
+## Deciding on a graph name
+
+When loading RDF, you will need to decide with _graph name_ to load into. Open PHACTS uses named graphs to separate RDF from different sources, e.g. Uniprot vs. Chembl.  This helps with provenance and updates, but also speed up the internal SPARQ queries by using the `GRAPH` to narrow the search space.
+
+So one question when loading new data, is which named graph or graphs to use. To start with, we'll settle for one single graph - but we might need to refine that later. As we will first explore the data in a separate Virtuoso instance, we won't affect the Open PHACTS instance until we have decided.
+
+A good graph name can be is a _base URL_ that is common for all the custom data. We can inspect the individual RDF files to have a feel if such a URL exists. So looking at files like [npcpd2_assay.ttl](https://spotlite.nih.gov/ncats/opdsr/blob/master/rdf/data/npcpd2_assay.ttl) and [npcpd2_substance.ttl](https://spotlite.nih.gov/ncats/opdsr/blob/master/rdf/data/)
+we find that the namespaces used for new resources (not for the properties) are on the style of:
+
+* http://rdf.ncbi.nlm.nih.gov/pubchem/bioassay/AID1117348
+* http://rdf.ncbi.nlm.nih.gov/pubchem/substance/SID170464702
+* http://rdf.ncbi.nlm.nih.gov/pubchem/endpoint/SID144206464_AID1117310
+
+This looks like great [Cool URIs](http://www.w3.org/TR/cooluris/), and even do correct Content-Negotiation:
+
+```shell
+stain@biggie:/data/rdf/opdsr/rdf/data$ curl -L -H "Accept: text/turtle" http://rdf.ncbi.nlm.nih.gov/pubchem/endpoint/SID144206464_AID1117310
+```
+```turtle
+@base <http://rdf.ncbi.nlm.nih.gov/pubchem/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+<endpoint/SID144206464_AID1117310>
+    <http://purl.obolibrary.org/obo/IAO_0000136> <substance/SID144206464> ;
+    <vocabulary#PubChemAssayOutcome> <vocabulary#inactive> ;
+    <http://semanticscience.org/resource/has-unit> <http://purl.obolibrary.org/obo/UO_0000064> ;
+    <http://semanticscience.org/resource/has-value> "1.12202"^^<http://www.w3.org/2001/XMLSchema#float> ;
+    a <http://www.bioassayontology.org/bao#BAO_0000186> ;
+    <http://www.w3.org/2000/01/rdf-schema#label> "AC50" .
+
+<measuregroup/AID1117310>
+    <http://purl.obolibrary.org/obo/OBI_0000299> <endpoint/SID144206464_AID1117310> .
+```
+
+Note that the RDF data to be loaded does not need to be [5-star Open Data](http://5stardata.info/) as above to be added to Open PHACTS, but as the URIs will be part of the API results, it is great if they actually do resolve to something useful.  
+
+So we decide that http://rdf.ncbi.nlm.nih.gov/pubchem/ would be a great graph name. Note that the URL for the graph name does not need to be retrievable. We'll include the `/pubchem` bit in case we later want to load other NCBI RDF data.
+
+_In some cases, no common base URI exists (e.g. the data is a collage from multiple sources), in which case you will have to make something up from a domain you own, e.g. http://example.com/datasets/clever4 if you had been the owner of http://example.com/ and the dataset was called `clever4`._
+
+## Loading the data in a new Virtuoso instance
+
+The RDF store of Open PHACTS is [OpenLink Virtuoso](https://github.com/openlink/virtuoso-opensource)
+The [Virtuoso docker image](https://hub.docker.com/r/stain/virtuoso/) includes instructions for [staging](https://github.com/stain/virtuoso-docker/blob/master/README.md#staging).
+
+Following these instructions, we'll first make a new data volume for the testing.
+
+```
+docker run --name virtuoso-test-data -v /virtuoso busybox
+```
+
+We are going to use our `/data/rdf` folder (or equivalent) as the staging directory. We'll need to make a `staging.sql` file to specify what to load.
+
+Edit the equivalent of `/data/rdf/staging.sql` with your favourite text editor (e.g. `vim`) to contain:
+
+```sql
+-- OPDSR
+ld_dir('/staging/opdsr/rdf/data/', '*.ttl', 'http://rdf.ncbi.nlm.nih.gov/pubchem/');
+```
+
+(Don't forget that trailing `;` !)
+
+Note that the path after `/staging` will be resolved under `/data/rdf` (or your equivalent local folder). You might need to modify the `*.ttl` wild-card if your RDF files are not in Turtle format. The last parameter is the graph name to load into.
+
+You can verify the file paths within docker using:
+
+```
+stain@biggie:/data/rdf$ docker run -v /data/rdf:/staging:ro --volumes-from virtuoso-test-data -it stain/virtuoso find /staging/
+(..)
+/staging/opdsr/rdf/data
+/staging/opdsr/rdf/data/npcpd2_substance.ttl
+/staging/opdsr/rdf/data/reactome.ttl
+/staging/opdsr/rdf/data/pubchem_pd2_substance.ttl
+(..)
+/staging/opdsr/NPC-OIDD-Assay.csv
+/staging/opdsr/NPC-OIDD-Compound.csv
+```
+
+
+Next we'll try to load the data:
+
+    docker run -v /data/rdf:/staging:ro --volumes-from virtuoso-test-data -it stain/virtuoso staging.sh
+
+```
+ * Starting Virtuoso OpenSource Edition 7.2  virtuoso-opensource-7                                                                                                                                                                                                           [ OK ] 
+Configuring SPARQL
+Populating from /staging/staging.sql
+Starting RDF loader for core 0
+Starting RDF loader for core 1
+Starting RDF loader for core 2
+Starting RDF loader for core 3
+Checkpointing
+Staging finished, total triples: 613668
+ * Stopping Virtuoso OpenSource Edition 7.2 virtuoso-opensource-7     
+```
+
+If the "total triples" is very low, e.g. 3972, then you probably didn't load anything and you are only 
+counting the default triples of the Virtuoso install.
+
+
+## Starting a Virtuoso instance
+
+Now let's start up our secondary Virtuoso using the freshly populated data volume. We'll expose this on port `8890` - modify below to something like `-p 8892:8890` if 8890 is already in use.
+
+    docker run -p 8890:8890 --volumes-from virtuoso-test-data -d stain/virtuoso
+
+We can verify the server started up by looking for the only running Docker container that isn't called `ops-` something:
+
+    docker ps | grep -v ops-
+
+```
+CONTAINER ID        IMAGE               COMMAND                CREATED              STATUS              PORTS                              NAMES
+52cefde336b1        stain/virtuoso      "/docker-entrypoint.   About a minute ago   Up About a minute   1111/tcp, 0.0.0.0:8890->8890/tcp   modest_thompson 
+```
+
+Now checking the Virtuoso log:
+
+    docker logs modest_thompson
+
+```
+(..)
+13:49:29 Checkpoint started
+13:49:29 Checkpoint finished, log reused
+13:49:29 HTTP/WebDAV server online at 8890
+13:49:29 Server online at 1111 (pid 1)
+```
+
+We can verify this is working by accessing [http://localhost:8890/sparql](http://localhost:8890/sparql) (or equivalent host/port)
+
+
+## Querying the data
+
+
+
+## Loading the data to production
+
+**TODO**
+
+It is possible to perform staging within a running Virtuoso instance (`docker exec -it ops-virtuoso bash`, use `wget` inside `/staging`, start `isql` and run [`ld_dir`](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VirtBulkRDFLoader) and `rdf_loader_run()`) - but this tutorial uses the simpler approach documented for the Docker image.
+
