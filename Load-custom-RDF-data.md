@@ -161,7 +161,7 @@ CONTAINER ID        IMAGE               COMMAND                CREATED          
 52cefde336b1        stain/virtuoso      "/docker-entrypoint.   About a minute ago   Up About a minute   1111/tcp, 0.0.0.0:8890->8890/tcp   modest_thompson 
 ```
 
-Now checking the Virtuoso log:
+Above we saw the auto-generated container name `modest_thompson`, now we check its log:
 
     docker logs modest_thompson
 
@@ -177,6 +177,44 @@ We can verify this is working by accessing [http://localhost:8890/sparql](http:/
 
 
 ## Querying the data
+
+The default query in Virtuoso is often a good start:
+
+```sparql
+select distinct ?Concept where {[] a ?Concept} LIMIT 100
+```
+
+If you [execute that query](http://localhost:8890/sparql?default-graph-uri=&query=select+distinct+%3FConcept+where+{[]+a+%3FConcept}+LIMIT+100&format=text%2Fhtml&timeout=0&debug=on) you will see that it returns a big list of known types in the RDF store. You can ignore the `openlinksw.com` and `w3.org` types that come from the default statements in Virtuoso.
+
+Some of the types we find:
+
+* http://www.bioassayontology.org/bao#BAO_0002786
+* http://www.bioassayontology.org/bao#BAO_0002805
+* http://www.bioassayontology.org/bao#BAO_0002989
+* http://rdf.ebi.ac.uk/terms/chembl#UniprotRef
+* http://rdf.ebi.ac.uk/terms/chembl#SingleProtein
+* http://purl.obolibrary.org/obo/CHEBI_100147
+* http://purl.obolibrary.org/obo/CHEBI_10023
+* http://purl.obolibrary.org/obo/CHEBI_100246
+* http://purl.obolibrary.org/obo/CHEBI_10093
+* http://purl.obolibrary.org/obo/CHEBI_15940
+
+In bioinformatics you will unfortunately often find unhelpful class and property names like `BAO_0002989`.
+
+In this particular case however there are almost 10.000 classes, as the CHEBI data represent each compound as a class.  So we'll do a bit clever query:
+
+```sparql
+SELECT ?Concept, COUNT(?Concept) AS ?instances 
+WHERE { 
+  [] a ?Concept 
+} 
+GROUP BY ?Concept
+ORDER BY DESC(?instances)
+```
+
+(Note that running this query on the full Open PHACTS Virtuoso instance could take considerable amount of time)
+
+Now we get much more useful information:
 
 
 
