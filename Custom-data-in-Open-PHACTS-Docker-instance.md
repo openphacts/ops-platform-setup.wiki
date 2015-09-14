@@ -344,6 +344,47 @@ http://rdf.ncbi.nlm.nih.gov/pubchem/substance/SID144206876 	| 133
 http://rdf.ncbi.nlm.nih.gov/pubchem/substance/SID144206826 	| 132
 http://rdf.ncbi.nlm.nih.gov/pubchem/substance/SID144206852 	| 132
 
+Let's have a look at the first one using
+
+```sparql
+DESCRIBE <http://rdf.ncbi.nlm.nih.gov/pubchem/substance/SID144206872>
+```
+
+The [results](http://localhost:8890/sparql?default-graph-uri=&query=DESCRIBE+%3Chttp%3A%2F%2Frdf.ncbi.nlm.nih.gov%2Fpubchem%2Fsubstance%2FSID144206872%3E&format=text%2Fx-html-nice-turtle&timeout=0&debug=on) are not particularly helpful:
+
+```turtle
+@prefix xsd:	<http://www.w3.org/2001/XMLSchema#> .
+
+@prefix ns0:	<http://purl.obolibrary.org/obo/> .
+@prefix ns1:	<http://rdf.ncbi.nlm.nih.gov/pubchem/endpoint/> .
+@prefix ns2:	<http://rdf.ncbi.nlm.nih.gov/pubchem/substance/> .
+@prefix ns4:	<http://purl.org/dc/terms/> .
+@prefix ns5:	<http://rdf.ncbi.nlm.nih.gov/pubchem/measuregroup/> .
+@prefix ns6:	<http://semanticscience.org/resource/> .
+@prefix ns7:	<http://rdf.ncbi.nlm.nih.gov/pubchem/compound/> .
+@prefix ns8:	<http://rdf.ncbi.nlm.nih.gov/pubchem/synonym/> .
+@prefix ns9:	<http://rdf.ncbi.nlm.nih.gov/pubchem/descriptor/> .
+
+ns1:SID144206872_AID1117310	ns0:IAO_0000136	ns2:SID144206872 .
+ns1:SID144206872_AID1117312	ns0:IAO_0000136	ns2:SID144206872 .
+# ...
+ns2:SID144206872	ns4:modified	"2014-12-12-04:00"^^xsd:date .
+ns2:SID144206872	ns0:BFO_0000056	ns5:AID1117322 ,
+		ns5:AID1117323 ,
+		ns5:AID1117324 ,
+		ns5:AID1117350 ,
+# ..
+		ns5:AID1117351 ;
+	ns4:available	"2012-10-06-04:00"^^xsd:date .
+ns2:SID144206872	ns6:CHEMINF_000477	ns7:CID26391 .
+ns2:SID144206872	ns6:has-attribute	ns8:MD5_da87d1146f2fb14d8063aa40e97ad022 ,
+		ns8:MD5_894dec1eae1c0e77e33aa780a16b0513 ,
+		ns8:MD5_bf989a31741f8faac5e427eaf2faad2e ,
+		ns8:MD5_0efbc007106f40cdbdf79ce68b76523f ,
+		ns8:MD5_566fc8f0db12b11f8111299e88637b5f .
+ns2:SID144206872	ns6:has-attribute	ns9:SID144206872_Substance_Version ,
+```
+(what happened to `ns3`? :)
 
 
 
