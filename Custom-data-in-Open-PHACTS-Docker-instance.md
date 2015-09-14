@@ -218,22 +218,15 @@ ORDER BY DESC(?instances)
 
 
 Concept | instances
-----------------------
+------- | ---------
 http://rdf.ebi.ac.uk/terms/chembl#SingleProtein | 3505
 http://rdf.ebi.ac.uk/terms/chembl#UniprotRef 	| 2653
-
-http://www.biopax.org/release/biopax-level3.owl#Pathway 	| 1743
-http://www.w3.org/2002/07/owl#Class 	| 346
-http://www.w3.org/2002/07/owl#DatatypeProperty 	| 47
+http://www.biopax.org/release/biopax-level3.owl#Pathway | 1743
+http://www.w3.org/2002/07/owl#Class             | 346
+http://www.w3.org/2002/07/owl#DatatypeProperty  | 47
 http://www.w3.org/2002/07/owl#ObjectProperty 	| 44
-http://www.bioassayontology.org/bao#BAO_0000015 	| 35
-http://www.bioassayontology.org/bao#BAO_0000010 	| 30
-
-First Header  | Second Header
-------------- | -------------
-Content Cell          | Content Cell
-Content Cell           | Content Cell
-
+http://www.bioassayontology.org/bao#BAO_0000015 | 35
+http://www.bioassayontology.org/bao#BAO_0000010 | 30
 
 ## Loading the data to production
 
