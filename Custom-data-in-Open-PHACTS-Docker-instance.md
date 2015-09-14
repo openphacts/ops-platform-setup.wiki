@@ -228,6 +228,8 @@ http://www.w3.org/2002/07/owl#ObjectProperty 	| 44
 http://www.bioassayontology.org/bao#BAO_0000015 | 35
 http://www.bioassayontology.org/bao#BAO_0000010 | 30
 
+
+
 ## Loading the data to production
 
 **TODO**
