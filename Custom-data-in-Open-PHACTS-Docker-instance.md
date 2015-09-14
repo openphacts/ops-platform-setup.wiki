@@ -303,6 +303,7 @@ ORDER BY DESC(?statements)
 Now [this](http://localhost:8890/sparql?default-graph-uri=&query=SELECT+%3Fproperty%2C+COUNT%28%3Fproperty%29+AS+%3Fstatements+%0D%0AWHERE+{+%0D%0A%0D%0A++{+%3Fs+%3Fproperty+[]+.+}%0D%0A++UNION+%0D%0A++{+[]+%3Fproperty+%3Fs+.+}%0D%0A%0D%0A++FILTER+%28strStarts%28str%28%3Fs%29%2C+%22http%3A%2F%2Frdf.ncbi.nlm.nih.gov%2Fpubchem%22%29%29%0D%0A%0D%0A}+%0D%0AGROUP+BY+%3Fproperty%0D%0AORDER+BY+DESC%28%3Fstatements%29&format=text%2Fhtml&timeout=0&debug=on) gives very promising results:
 
 property 	| statements
+--------------- | -----------
 http://purl.obolibrary.org/obo/BFO_0000056 	| 201680
 http://purl.obolibrary.org/obo/IAO_0000136 	| 201458
 http://rdf.ncbi.nlm.nih.gov/pubchem/vocabulary#PubChemAssayOutcome 	| 53972
