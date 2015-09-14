@@ -231,8 +231,8 @@ http://www.bioassayontology.org/bao#BAO_0000010 	| 30
 
 First Header  | Second Header
 ------------- | -------------
-Content Cell  | Content Cell
-Content Cell  | Content Cell
+Content Cell          | Content Cell
+Content Cell           | Content Cell
 
 
 ## Loading the data to production
