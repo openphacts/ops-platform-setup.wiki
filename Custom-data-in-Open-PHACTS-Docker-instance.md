@@ -398,6 +398,7 @@ ns2:SID144206872	ns6:has-attribute	ns9:SID144206872_Substance_Version ,
 
 http://www.essepuntato.it/lode
 
+http://www.essepuntato.it/lode/http://rdf.ncbi.nlm.nih.gov/pubchem/vocabulary.owl
 
 ## Loading the data to production
 
