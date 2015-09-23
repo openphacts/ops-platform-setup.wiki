@@ -65,3 +65,49 @@ reactome.ttl is missing the . at the end of each @prefix declaration, e.g.
 @prefix reactome: <http://identifiers.org/reactome/> .
 @prefix uniprot: <http://purl.uniprot.org/uniprot/> .
 ```
+
+
+## Which classes in which graphs?
+
+```sparql
+SELECT ?g ?class ?count WHERE {
+  { SELECT ?g ?class (COUNT(?s) AS ?count) WHERE {
+       GRAPH ?g {
+         ?s a ?class. 
+        }
+    }
+    GROUP BY ?g ?class
+  }
+  FILTER (?count > 1)
+}
+
+ORDER BY ?g DESC(?count)
+```
+
+g        | class        | count 
+-------- | ------------- | -----
+http://example.com/bao_vocabulary_assay.owl 	 | http://www.w3.org/2002/07/owl#Class 	 | 195
+http://example.com/chembl_cco.ttl 	| http://www.w3.org/2002/07/owl#Class 	 | 136
+http://example.com/chembl_cco.ttl 	| http://www.w3.org/2002/07/owl#DatatypeProperty 	| 45
+http://example.com/chembl_cco.ttl 	| http://www.w3.org/2002/07/owl#ObjectProperty 	| 37
+http://example.com/chembl_rdf_activity.ttl 	| http://rdf.ebi.ac.uk/terms/chembl#UniprotRef 	| 2653
+http://example.com/chembl_rdf_activity.ttl 	| http://rdf.ebi.ac.uk/terms/chembl#SingleProtein 	| 1925
+http://example.com/chembl_target.ttl 	| http://rdf.ebi.ac.uk/terms/chembl#SingleProtein 	| 1925
+http://example.com/npcpd2_bao.ttl 	| http://www.bioassayontology.org/bao#BAO_0000010 	| 30
+http://example.com/npcpd2_bao.ttl 	| http://www.bioassayontology.org/bao#BAO_0000219 	| 30
+http://example.com/npcpd2_bao.ttl 	| http://www.bioassayontology.org/bao#BAO_0002805 	| 12
+http://example.com/npcpd2_bao.ttl 	| http://www.bioassayontology.org/bao#BAO_0002100 	| 6
+http://example.com/npcpd2_bao.ttl 	| http://www.bioassayontology.org/bao#BAO_0000041 	| 5
+http://example.com/npcpd2_bao.ttl 	| http://www.bioassayontology.org/bao#BAO_0000223 	| 5
+http://example.com/npcpd2_bao.ttl 	| http://www.bioassayontology.org/bao#BAO_0002786 	| 5
+http://example.com/npcpd2_bao.ttl 	| http://www.bioassayontology.org/bao#BAO_0002989 	| 5
+http://example.com/pubchem_pd2_assay.ttl 	| http://www.bioassayontology.org/bao#BAO_0000015 	| 35
+http://example.com/pubchem_pd2_substance.ttl 	| http://www.w3.org/2002/07/owl#Class 	| 15
+http://example.com/pubchem_pd2_substance.ttl 	| http://www.w3.org/2002/07/owl#ObjectProperty 	| 6
+http://example.com/pubchem_pd2_substance.ttl 	| http://purl.obolibrary.org/obo/CHEBI_16813 	| 2
+http://example.com/pubchem_pd2_substance.ttl 	| http://purl.obolibrary.org/obo/CHEBI_31719 	| 2
+http://example.com/pubchem_pd2_substance.ttl 	| http://purl.obolibrary.org/obo/CHEBI_43968 	| 2
+http://example.com/pubchem_pd2_substance.ttl 	| http://purl.obolibrary.org/obo/CHEBI_50567 	| 2
+http://example.com/pubchem_pd2_substance.ttl 	| http://purl.obolibrary.org/obo/CHEBI_6746 	| 2
+http://example.com/reactome.ttl 	| http://www.biopax.org/release/biopax-level3.owl#Pathway 	| 1743
+```
