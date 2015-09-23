@@ -67,6 +67,23 @@ reactome.ttl is missing the . at the end of each @prefix declaration, e.g.
 ```
 
 
+## Unknown/confusing properties
+
+I struggled to find out the meaning of these properties, which don't have useful URIs, gives 404 or the result of the URI don't describe the property.
+
+* http://purl.obolibrary.org/obo/BFO_0000056
+* http://www.bioassayontology.org/bao#BAO_0000209
+* http://www.bioassayontology.org/bao#BAO_0000210
+
+These I found labels for: 
+
+* http://purl.obolibrary.org/obo/IAO_0000115 - definition~textual definition
+* http://purl.obolibrary.org/obo/IAO_0000118 - alternative term
+* http://purl.obolibrary.org/obo/IAO_0000136 - is about
+* http://semanticscience.org/resource/CHEMINF_000477 - has PubChem normalized counterpart
+
+
+
 ## Which classes in which graphs?
 
 ```sparql
