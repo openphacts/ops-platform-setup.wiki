@@ -1,5 +1,5 @@
 
-https://spotlite.nih.gov/ncats/opdsr/  has no documentation or README. Where do I start? The example queries are a good help, though!
+https://spotlite.nih.gov/ncats/opdsr/  has no documentation or README. Where do I start? The [example queries](https://spotlite.nih.gov/ncats/opdsr/tree/master/rdf/rq) are a good help, though!
 
 There have been several changes since the last tag 20150209 - will there be another tag/release we can refer to, or should we use 20150209? What is the current plan?
 
