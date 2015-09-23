@@ -30,8 +30,10 @@ In particular, chembl_rdf_activity.ttl is a linkset between http://rdf.ncbi.nlm.
 
 npcpd2_substance.ttl contains statements like
 
+```turtle
 @prefix ncats_sample: <http://rdf.ncats.nih.gov/ncgc/sample/> .
 substance:SID170464775 skos:exactMatch ncats_sample:NCGC00024016-03  .
+```
 
 But the server behind http://rdf.ncats.nih.gov/ncgc/sample/NCGC00024016-03 does not exist. Is this ncats_sample: the wrong namespace or is this intentional?
 
@@ -43,11 +45,14 @@ But the server behind http://rdf.ncats.nih.gov/ncgc/sample/NCGC00024016-03 does 
 
 npcpd2_results.ttl is missing the line:
 
+```turtle
 @prefix endpoint: <http://rdf.ncbi.nlm.nih.gov/pubchem/endpoint/> .
+```
 
 
 reactome.ttl is missing the . at the end of each @prefix declaration, e.g.
 
+```turtle
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -59,3 +64,4 @@ reactome.ttl is missing the . at the end of each @prefix declaration, e.g.
 @prefix biopax3: <http://www.biopax.org/release/biopax-level3.owl#> .
 @prefix reactome: <http://identifiers.org/reactome/> .
 @prefix uniprot: <http://purl.uniprot.org/uniprot/> .
+```
