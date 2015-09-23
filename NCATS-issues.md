@@ -111,3 +111,80 @@ http://example.com/pubchem_pd2_substance.ttl 	| http://purl.obolibrary.org/obo/C
 http://example.com/pubchem_pd2_substance.ttl 	| http://purl.obolibrary.org/obo/CHEBI_6746 	| 2
 http://example.com/reactome.ttl 	| http://www.biopax.org/release/biopax-level3.owl#Pathway 	| 1743
 ```
+
+
+## Which properties in which graph?
+
+```sparql
+SELECT ?g ?property ?count WHERE {
+  { SELECT ?g ?property (COUNT(?s) AS ?count) WHERE {
+       GRAPH ?g {
+         ?s ?property ?o. 
+        }
+    }
+    GROUP BY ?g ?property
+  }
+  FILTER (?count > 1)
+}
+
+ORDER BY ?g DESC(?count)
+```
+
+g   | property   | count 
+--------------  | --------------  | --------------
+http://example.com/bao_vocabulary_assay.owl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#type   | 199
+http://example.com/bao_vocabulary_assay.owl   | http://www.w3.org/2000/01/rdf-schema#subClassOf   | 198
+http://example.com/bao_vocabulary_assay.owl   | http://www.w3.org/2000/01/rdf-schema#label   | 194
+http://example.com/bao_vocabulary_assay.owl   | http://purl.obolibrary.org/obo/IAO_0000115   | 114
+http://example.com/bao_vocabulary_assay.owl   | http://purl.obolibrary.org/obo/IAO_0000118   | 16
+http://example.com/bao_vocabulary_assay.owl   | http://www.w3.org/2000/01/rdf-schema#comment   | 11
+http://example.com/bao_vocabulary_assay.owl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#first   | 5
+http://example.com/bao_vocabulary_assay.owl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#rest   | 5
+http://example.com/chembl_cco.ttl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#type   | 219
+http://example.com/chembl_cco.ttl   | http://www.w3.org/2000/01/rdf-schema#label   | 204
+http://example.com/chembl_cco.ttl   | http://www.w3.org/2004/02/skos/core#prefLabel   | 203
+http://example.com/chembl_cco.ttl   | http://www.w3.org/2000/01/rdf-schema#subClassOf   | 121
+http://example.com/chembl_cco.ttl   | http://purl.org/dc/elements/1.1/description   | 120
+http://example.com/chembl_cco.ttl   | http://www.w3.org/2000/01/rdf-schema#domain   | 84
+http://example.com/chembl_cco.ttl   | http://www.w3.org/2000/01/rdf-schema#range   | 70
+http://example.com/chembl_cco.ttl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#first   | 54
+http://example.com/chembl_cco.ttl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#rest   | 54
+http://example.com/chembl_cco.ttl   | http://www.w3.org/2002/07/owl#unionOf   | 14
+http://example.com/chembl_cco.ttl   | http://www.w3.org/2000/01/rdf-schema#subPropertyOf   | 5
+http://example.com/chembl_cco.ttl   | http://www.w3.org/2002/07/owl#imports   | 5
+http://example.com/chembl_rdf_activity.ttl   | http://rdf.ebi.ac.uk/terms/chembl#hasActivity   | 304248
+http://example.com/chembl_rdf_activity.ttl   | http://rdf.ebi.ac.uk/terms/chembl#hasAssay   | 24264
+http://example.com/chembl_rdf_activity.ttl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#type   | 4578
+http://example.com/chembl_rdf_activity.ttl   | http://rdf.ebi.ac.uk/terms/chembl#hasTargetComponent   | 3234
+http://example.com/chembl_rdf_activity.ttl   | http://rdf.ebi.ac.uk/terms/chembl#targetCmptXref   | 2653
+http://example.com/chembl_rdf_activity.ttl   | http://www.w3.org/2004/02/skos/core#exactMatch   | 2506
+http://example.com/chembl_rdf_activity.ttl   | http://purl.org/dc/terms/title   | 1925
+http://example.com/chembl_target.ttl   | http://purl.org/dc/terms/title   | 1925
+http://example.com/chembl_target.ttl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#type   | 1925
+http://example.com/npcpd2_assay.ttl   | http://www.bioassayontology.org/bao#BAO_0000209   | 35
+http://example.com/npcpd2_assay.ttl   | http://www.w3.org/2000/01/rdf-schema#label   | 35
+http://example.com/npcpd2_assay.ttl   | http://www.w3.org/2004/02/skos/core#exactMatch   | 35
+http://example.com/npcpd2_bao.ttl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#type   | 98
+http://example.com/npcpd2_results.ttl   | http://rdf.ncbi.nlm.nih.gov/pubchem/vocabulary#PubChemAssayOutcome   | 26986
+http://example.com/npcpd2_results.ttl   | http://purl.obolibrary.org/obo/BFO_0000056   | 24278
+http://example.com/npcpd2_substance.ttl   | http://www.w3.org/2004/02/skos/core#exactMatch   | 2510
+http://example.com/pubchem_pd2_assay.ttl   | http://purl.org/dc/terms/source   | 35
+http://example.com/pubchem_pd2_assay.ttl   | http://purl.org/dc/terms/title   | 35
+http://example.com/pubchem_pd2_assay.ttl   | http://www.bioassayontology.org/bao#BAO_0000209   | 35
+http://example.com/pubchem_pd2_assay.ttl   | http://www.bioassayontology.org/bao#BAO_0000210   | 35
+http://example.com/pubchem_pd2_assay.ttl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#type   | 35
+http://example.com/pubchem_pd2_substance.ttl   | http://purl.obolibrary.org/obo/BFO_0000056   | 100729
+http://example.com/pubchem_pd2_substance.ttl   | http://purl.obolibrary.org/obo/IAO_0000136   | 100729
+http://example.com/pubchem_pd2_substance.ttl   | http://semanticscience.org/resource/has-attribute   | 15908
+http://example.com/pubchem_pd2_substance.ttl   | http://purl.org/dc/terms/available   | 2510
+http://example.com/pubchem_pd2_substance.ttl   | http://purl.org/dc/terms/modified   | 2510
+http://example.com/pubchem_pd2_substance.ttl   | http://purl.org/dc/terms/source   | 2510
+http://example.com/pubchem_pd2_substance.ttl   | http://semanticscience.org/resource/CHEMINF_000477   | 2506
+http://example.com/pubchem_pd2_substance.ttl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#type   | 1186
+http://example.com/pubchem_pd2_substance.ttl   | http://www.w3.org/2000/01/rdf-schema#comment   | 17
+http://example.com/pubchem_pd2_substance.ttl   | http://www.w3.org/2000/01/rdf-schema#label   | 7
+http://example.com/pubchem_pd2_substance.ttl   | http://www.w3.org/2002/07/owl#imports   | 5
+http://example.com/reactome.ttl   | http://www.w3.org/2000/01/rdf-schema#linkedTo   | 27561
+http://example.com/reactome.ttl   | http://www.w3.org/2000/01/rdf-schema#subClassOf   | 1815
+http://example.com/reactome.ttl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#type   | 1743
+
