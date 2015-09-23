@@ -67,13 +67,26 @@ reactome.ttl is missing the . at the end of each @prefix declaration, e.g.
 ```
 
 
-## Unknown/confusing properties
+## Unknown/confusing properties/classes
 
 I struggled to find out the meaning of these properties, which don't have useful URIs, gives 404 or the result of the URI don't describe the property.
 
 * http://purl.obolibrary.org/obo/BFO_0000056
 * http://www.bioassayontology.org/bao#BAO_0000209
 * http://www.bioassayontology.org/bao#BAO_0000210
+
+Or these classes:
+
+* http://www.bioassayontology.org/bao#BAO_0000010
+* http://www.bioassayontology.org/bao#BAO_0000015
+* http://www.bioassayontology.org/bao#BAO_0000041
+* http://www.bioassayontology.org/bao#BAO_0000219
+* http://www.bioassayontology.org/bao#BAO_0000223
+* http://www.bioassayontology.org/bao#BAO_0002100
+* http://www.bioassayontology.org/bao#BAO_0002786
+* http://www.bioassayontology.org/bao#BAO_0002805
+* http://www.bioassayontology.org/bao#BAO_0002989
+
 
 These I found labels for: 
 
