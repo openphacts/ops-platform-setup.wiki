@@ -1,6 +1,8 @@
 
 https://spotlite.nih.gov/ncats/opdsr/  has no documentation or README. Where do I start? The [example queries](https://spotlite.nih.gov/ncats/opdsr/tree/master/rdf/rq) are a good help, though!
 
+_The public documentation page is https://ncats.nih.gov/expertise/preclinical/pd2.  There is also documentation ("OPDDR Knowledge Network (KN)") which I have prepared and will share separately._
+
 There have been several changes since the last tag 20150209 - will there be another tag/release we can refer to, or should we use 20150209? What is the current plan?
 
 
@@ -217,4 +219,3 @@ http://example.com/pubchem_pd2_substance.ttl   | http://www.w3.org/2002/07/owl#i
 http://example.com/reactome.ttl   | http://www.w3.org/2000/01/rdf-schema#linkedTo   | 27561
 http://example.com/reactome.ttl   | http://www.w3.org/2000/01/rdf-schema#subClassOf   | 1815
 http://example.com/reactome.ttl   | http://www.w3.org/1999/02/22-rdf-syntax-ns#type   | 1743
-
