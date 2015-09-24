@@ -5,7 +5,7 @@ _The public documentation page is https://ncats.nih.gov/expertise/preclinical/pd
 
 There have been several changes since the last tag 20150209 - will there be another tag/release we can refer to, or should we use 20150209? What is the current plan?
 
-
+_Currently no tag, only the date, but that is a great idea.  I will tag._
 
 No VoID fil for the dataset and its linksets.
 
@@ -16,6 +16,7 @@ http://voideditor.cs.man.ac.uk/
 
 What is the license of the data?
 
+_I will send the draft VoID file which specifies http://creativecommons.org/licenses/by-sa/3.0/._
 
 Some of the data is a copy of upstream data, e.g. chembl and reactome.
 
@@ -28,6 +29,7 @@ Could upstream data be put in a separate folder so  I can load those from origin
 
 In particular, chembl_rdf_activity.ttl is a linkset between http://rdf.ncbi.nlm.nih.gov/pubchem/substance/ and http://rdf.ebi.ac.uk/resource/chembl/molecule/ -- great!  But it also includes some chembl data which I don't want to load again. Could this be split?
 
+_These issues are related, and the existing integration with ChEMBL also relevant.  Yes that makes sense to split the ChEMBL RDF from the links into ChEMBL.  I will do that.  Then are the ChEMBL triples needed for OpenPHACTS integration at all?  (They are important regardless for OPDDR as a standalone dataset.)_
 
 
 npcpd2_substance.ttl contains statements like
@@ -39,9 +41,11 @@ substance:SID170464775 skos:exactMatch ncats_sample:NCGC00024016-03  .
 
 But the server behind http://rdf.ncats.nih.gov/ncgc/sample/NCGC00024016-03 does not exist. Is this ncats_sample: the wrong namespace or is this intentional?
 
+_Intentional.  This is merely a persistent namespace (URIs), not a server (URLs)._
+
 (there is no further data from the ncats_sample identifiers - so I might need some help as to what is the purpose of this link.. is this an internal provenance identifier to the sample?)
 
-
+_We are probably willing to withhold the ncats_sample links for purposes of integration.  The purpose is simply to associate these compounds with their source and source IDs.  These data are in PubChem in another form._
 
 
 
@@ -51,6 +55,7 @@ npcpd2_results.ttl is missing the line:
 @prefix endpoint: <http://rdf.ncbi.nlm.nih.gov/pubchem/endpoint/> .
 ```
 
+_Thanks.  Will fix._
 
 reactome.ttl is missing the . at the end of each @prefix declaration, e.g.
 
@@ -68,10 +73,14 @@ reactome.ttl is missing the . at the end of each @prefix declaration, e.g.
 @prefix uniprot: <http://purl.uniprot.org/uniprot/> .
 ```
 
+_Thanks.  Note that Reactome data not to be included this release.  Perhaps it should be removed from the repo for clarity._
 
 ## Unknown/confusing properties/classes
 
 I struggled to find out the meaning of these properties, which don't have useful URIs, gives 404 or the result of the URI don't describe the property.
+
+_See forthcoming documentation sheet "OPDDR Knowledge Network (KN), Beta v2
+" which has some answers.  Note again, we rely on PubChem for most of these, so reference their docs and semantics._
 
 * http://purl.obolibrary.org/obo/BFO_0000056
 * http://www.bioassayontology.org/bao#BAO_0000209
